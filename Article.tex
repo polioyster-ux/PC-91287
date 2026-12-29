@@ -1,0 +1,258 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue]{hyperref}
+\setlength{\emergencystretch}{3em}
+\usepackage{tikz}
+\hypersetup{linkcolor=blue}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\title{Twenty-one images from four Plummer spheres in a single gravitational lens plane}
+\author{Nataliya Polikarpova\\[4pt]
+\small Faculty of Physics, M.V. Lomonosov Moscow State University\\
+\small\href{https://orcid.org/0009-0001-4898-207X}{ORCID 0009-0001-4898-207X}}
+\date{Draft for review}
+\begin{document}
+\maketitle
+\begin{abstract}
+Four positive Plummer components can produce twenty-one images of a regular source, attaining the algebraic upper bound. We start with twelve simple images and a degenerate stationary point at the center of a square. A small change of the strengths, core radii and source position splits the central point into nine simple images. We give an analytic family and an explicit rational example with a certificate valid on a square of source positions.
+\end{abstract}
+
+\section{The lens and the result}
+For distinct centers $c_i\in\R^2$, strengths $m_i>0$ and squared core radii $h_i>0$, set
+\[
+ {\cal L}(p)=p-\sum_{i=1}^4\frac{m_i(p-c_i)}{|p-c_i|^2+h_i},
+ \qquad
+ \Phi(p)=|p|^2-2s\cdot p-\sum_{i=1}^4m_i\log(|p-c_i|^2+h_i).
+\]
+Since $\nabla\Phi=2({\cal L}-s)$, simple images of $s$ are exactly the nondegenerate critical points of $\Phi$.
+
+Zhang and Cui \cite{PC,ZC} bounded the count by 21 for regular sources and attained 19. They also proved that 19 is sharp for equal partners on perpendicular axes with a source at the crossing. We retain the four sites $(\pm1,0),(0,\pm1)$ and break the equality of the horizontal partners.
+
+\noindent\textbf{Theorem.} The maximum number of images of a regular source is 21. In particular, the rational lens in Section~5 produces exactly 21 simple images at every source in the stated square.
+
+Sections 2 and 3 give a construction independent of numerical root finding. Section 4 explains why no additional images, even singular ones, are possible for the sources used here.
+
+\newpage
+\section{A square with a quartic central point}
+Write $p=(x,y)$, $t=x^2+y^2$ and take $s=0$. Each component has $h_i=1/5$ and $m_i=9/5$. Put $A=6/5$, $P=18/5$. Pairing the logarithms gives
+\[
+ \Phi=t-\tfrac P2\log U-\tfrac P2\log V,\qquad
+ U=(t+A)^2-4x^2,\quad V=(t+A)^2-4y^2.
+\]
+We have
+\[
+ \Phi_x=2x\left(1-P\frac{t+A-2}{U}-P\frac{t+A}{V}\right)
+\]
+and the interchanged formula for $\Phi_y$. Where $xy\ne0$, subtracting the two bracketed expressions forces $U=V$, so $x^2=y^2$.
+
+On the horizontal axis, clearing the positive denominator $U(t+A)$ in the bracket gives
+\[
+ t\left(t^2-\frac{38}{5}t+\frac{96}{25}\right).
+\]
+Both nonzero roots are distinct and positive. The radial second derivative is nonzero by simplicity. The transverse derivative of $\Phi_y$ is nonzero because the two brackets differ when $U\ne V$. The two axes together supply eight simple images. On the diagonals the bracket has numerator
+\[
+ (t+A)^2-2t-2P(t+A-1)=t(t-34/5).
+\]
+The positive root gives four more simple images. Indeed in the local coordinates $(t,x^2-y^2)$ the difference of the brackets is $2P(1/U-1/V)=8P(x^2-y^2)/(UV)$, transverse to the simple radial equation.
+
+The central Hessian vanishes since $2P(A-1)=A^2$. Expanding both logarithms yields
+\[
+ \Phi-\Phi(0)=c(x^4-2b x^2y^2+y^4)+O(|p|^6),
+ \quad c=\frac{P(A-2)^2}{A^4}=\frac{10}{9},
+ \quad b=\frac{4A-A^2}{(A-2)^2}=\frac{21}{4}.
+\]
+Thus a perturbation with a cubic term of order $\eps$, quadratic terms of order $\eps^2$ and a linear term of order $\eps^3$ can affect all three orders simultaneously at $p=O(\eps)$.
+
+\newpage
+\section{Splitting the central stationary point}
+Set $e=1/42$, $B=-11/2$, $C=-2(b+e)$. For small positive $\eps$ define
+\[
+ d=-2bc\eps,\quad \tau=(A-3A^2/4)d/(5/2),
+\]
+\[
+ S+W=\frac{2-2\tau d-c\eps^2(B+C)}{2A-2},\quad
+ S-W=\frac{c\eps^2(B-C)}2 .
+\]
+For $i=\pm1$ use the following parameters and source.
+\[
+\begin{array}{c|cc}
+ \text{site}&m&h\\ \hline
+ (i,0)&(S+i d)(A+i\tau)^2/2&A+i\tau-1\\
+ (0,i)&WA^2/2&A-1
+\end{array}
+\qquad s=(Ad+\tau S-7c\eps^3/2,0).
+\]
+Since $S,W\to5/2$, this recovers the square at zero and keeps all parameters positive for small $\eps$.
+
+To check the expansion, let $d_j=\sum_{i=\pm1} i\,m_{(i,0)}/(A+i\tau)^j$.
+Then $d_1=Ad+\tau S$, $d_2=d$ and $d_3=(Ad-\tau S)/(A^2-\tau^2)=3d/4+O(\eps^3)$. The linear part of $\Phi$ is $7c\eps^3x$. The coefficients of $x^2,y^2$ are
+\[
+ 1+(2-A)S-AW-\tau d=c\eps^2 B,\qquad
+ 1-AS+(2-A)W-\tau d=c\eps^2 C .
+\]
+The cubic is $-2d_2xt+(8/3)d_3x^3$. Thus the rescaled potential $[\Phi(\eps X,\eps Y)-\Phi(0)]/(c\eps^4)$ extends analytically at $\eps=0$ on bounded sets, with limit
+\[
+ F=X^4+BX^2+7X+Y^4-2[b(X-1)^2+e]Y^2 .
+\]
+On $Y=0$ the equation $F_X=0$ factors as $(X-1)(4X^2+4X-7)=0$. These three roots are simple and $F_{YY}<0$. Off the axis, $F_Y=0$ gives $Y^2=b u^2+e$ with $u=X-1$. Substitution in $F_X$ gives
+\[
+ u\left[4(1-b^2)u^2+12u+\tfrac12\right]=0 .
+\]
+The quadratic has opposite-sign roots. Each of the three simple roots gives two real points with $F_{YY}=8Y^2>0$. The derivative of the reduced equation is the Hessian determinant divided by $F_{YY}$, so all six are nondegenerate. The implicit function theorem preserves these nine points in scaled coordinates and the twelve outer points in the original coordinates.
+
+\newpage
+\section{Excluding additional images}
+We record the elimination argument of Zhang and Cui \cite[Section 2]{ZC} with a continuity observation that allows repeated denominator intersections. For a source different from all sites it bounds the number of \emph{distinct} real images without any regularity assumption.
+
+Write $c_i=(a_i,b_i)$, $s=(u,v)$, $D_i=(x-a_i)^2+(y-b_i)^2+h_i$, $D=\prod_i D_i$ and $(F_1,F_2)=D({\cal L}-s)$. Define
+\[
+ R=\operatorname{Res}_y(F_2,F_1),\qquad
+ B_0=\prod_{i<j}\operatorname{Res}_y(D_i,D_j).
+\]
+Each pair factor is quadratic in $x$ with leading coefficient $4|c_i-c_j|^2$, by evaluating the linear difference $D_j-D_i$ at the two roots of $D_i$. If all $b_i$ are distinct these roots in $x$ of the pair factor are nonreal, since at real $x$ the two values of $D_j-D_i$ are conjugates with nonzero imaginary parts. For generic core sizes $B_0$ is square-free. Indeed for any two pairs vary one $h_i$ exclusive to one pair. Its factor is monic quadratic in $h_i$ at each fixed root of the other. Each root of $B_0$ forces $F_1=F_2=0$ at a common denominator zero. Thus $B_0\mid R$ generically and hence for all core sizes by continuity of polynomial division with nonzero leading divisor coefficient.
+
+For clarity, $R$ has degree 33. At $x\to+\infty$, the monic degree-nine polynomial $F_2$ in $y$ has one root with $y/x\to0$, by the scaled limit $w(1+w^2)^4$ at $y=xw$. The other eight satisfy $y=\sigma\mathrm i x+b_j-\sigma\mathrm i a_j+o(1)$ for $\sigma=\pm1$. Indeed the limit of $x^{-5}F_2(x,\sigma\mathrm i x+z)$ is
+\[
+ 16\sigma\mathrm i\prod_j[-a_j+\sigma\mathrm i(z-b_j)]
+\]
+with distinct simple roots. The first root gives $F_1\sim x^9$. At each other root subtract $(x-u)F_2/(y-v)$ from $F_1$. Only the summand omitting $D_j$ contributes at order $x^3$, with coefficient
+\[
+ m_j[a_j-u+\sigma\mathrm i(b_j-v)]
+ \prod_{k\ne j}2[a_j-a_k+\sigma\mathrm i(b_j-b_k)]\ne0 .
+\]
+The product over the nine roots gives degree $9+8\cdot3$. Consequently $R/B_0$ has degree 21. If there were 22 distinct real images we could rotate coordinates to separate their $x$ projections and all site heights. Since $B_0$ then has no real roots, the quotient would have at least 22 distinct zeros. This proves the claim.
+
+\newpage
+\section{A rational example and a stability check}
+Take $\eps=1/1000$. The exact data of Section 3 are
+\[
+\begin{array}{c|c|c}
+ c_i&m_i&h_i\\ \hline
+ (1,0)&23492877481115141/13125000000000000&2493/12500\\
+ (-1,0)&23757477658915141/13125000000000000&2507/12500\\
+ (0,\pm1)&945001721/525000000&1/5
+\end{array}
+\]
+where the last row gives the strength of each component. Put
+\[
+ s_0=(-1732500901/112500000000,0),\qquad
+ \|s-s_0\|_\infty\le\delta=10^{-21}.
+\]
+The following finite test proves that this particular parameter value works without estimating the size of the implicit-function neighborhoods.
+
+Use the 21 disjoint closed squares of radius $r=10^{-12}$ in the maximum norm with centers $z$ on the next page. Let $J=D{\cal L}(z)$, and use the induced maximum row-sum norm for matrices. Every second partial derivative of each component of $\mathcal L$ has absolute value at most
+\[
+ \sum_i 14m_i h_i^{-3/2}<1400.
+\]
+Indeed twice differentiating $w_j/(|w|^2+h)$ gives three linear terms bounded by $2h^{-3/2}$ each and a cubic term bounded by $8h^{-3/2}$. Here $m_i<2$ and $h_i>19/100$. Thus the Jacobian varies by at most $5600r$ on each square relative to its center.
+
+The integer and rational operations in \texttt{check.py} verify disjointness, invertibility at the centers and, for every square,
+\[
+ \|J^{-1}\|_\infty(5600r+\delta/r)
+ +\|J^{-1}({\cal L}(z)-s_0)\|_\infty/r < 1/8.
+\]
+Consequently $p\mapsto p-J^{-1}({\cal L}(p)-s)$ contracts each square into itself. Its derivative has norm below one, so $D{\cal L}$ is invertible throughout the square. The fixed points exhaust the images by Section 4. Their types are six minima, five maxima and ten saddles, as determined by the symmetric Jacobians at the centers. The signed count is $6+5-10=1$. \hfill$\square$
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}[xshift=0cm]
+\fill[blue!3] (-2,-2) rectangle (2,2);
+\draw[black!25] (-2,0)--(2,0);
+\draw[black!15] (-2,-2) rectangle (2,2);
+\node[font=\footnotesize] at (0,2.32) {Full field};
+\fill[blue!60!black] (-1.25113,-1.15064) circle (1.55pt);
+\fill[blue!60!black] (-1.25113,1.15064) circle (1.55pt);
+\fill[blue!60!black] (-0.47851,0.00000) circle (1.55pt);
+\fill[blue!60!black] (0.00049,-0.47952) circle (1.55pt);
+\fill[blue!60!black] (-1.73259,0.00000) circle (1.55pt);
+\fill[blue!60!black] (0.11381,-1.72190) circle (1.55pt);
+\fill[blue!60!black] (1.14080,-1.24833) circle (1.55pt);
+\fill[blue!60!black] (1.14080,1.24833) circle (1.55pt);
+\fill[blue!60!black] (0.48052,0.00000) circle (1.55pt);
+\fill[blue!60!black] (0.00049,0.47952) circle (1.55pt);
+\fill[blue!60!black] (1.72057,0.00000) circle (1.55pt);
+\fill[blue!60!black] (0.11381,1.72190) circle (1.55pt);
+\fill[blue!60!black] (0.00065,0.00000) circle (1.55pt);
+\fill[blue!60!black] (-0.00124,0.00000) circle (1.55pt);
+\fill[blue!60!black] (0.00059,0.00000) circle (1.55pt);
+\fill[blue!60!black] (0.00065,-0.00010) circle (1.55pt);
+\fill[blue!60!black] (0.00065,0.00010) circle (1.55pt);
+\fill[blue!60!black] (0.00074,-0.00024) circle (1.55pt);
+\fill[blue!60!black] (0.00074,0.00024) circle (1.55pt);
+\fill[blue!60!black] (0.00063,-0.00011) circle (1.55pt);
+\fill[blue!60!black] (0.00063,0.00011) circle (1.55pt);
+\foreach \x/\y in {0/0.65,0/-0.65,0.65/0,-0.65/0}
+{\draw[orange!80!black,thick] (\x,\y) circle (2.5pt);}
+\draw[red!70!black] (-.15,-.15) rectangle (.15,.15);
+\end{scope}
+\begin{scope}[xshift=4.65cm]
+\fill[blue!3] (-2,-2) rectangle (2,2);
+\draw[black!25] (-2,0)--(2,0);
+\draw[black!15] (-2,-2) rectangle (2,2);
+\node[font=\footnotesize] at (0,2.32) {Central group};
+\fill[blue!60!black] (1.54001,0.00000) circle (1.55pt);
+\fill[blue!60!black] (-1.66566,0.00000) circle (1.55pt);
+\fill[blue!60!black] (1.44563,0.00000) circle (1.55pt);
+\fill[blue!60!black] (1.54002,-0.16972) circle (1.55pt);
+\fill[blue!60!black] (1.54002,0.16972) circle (1.55pt);
+\fill[blue!60!black] (1.69986,-0.40369) circle (1.55pt);
+\fill[blue!60!black] (1.69986,0.40369) circle (1.55pt);
+\fill[blue!60!black] (1.50436,-0.18834) circle (1.55pt);
+\fill[blue!60!black] (1.50436,0.18834) circle (1.55pt);
+\draw[red!70!black] (1.11,-.48) rectangle (1.92,.48);
+\end{scope}
+\begin{scope}[xshift=9.3cm]
+\fill[blue!3] (-2,-2) rectangle (2,2);
+\draw[black!25] (-2,0)--(2,0);
+\draw[black!15] (-2,-2) rectangle (2,2);
+\node[font=\footnotesize] at (0,2.32) {Eight nearby images};
+\fill[blue!60!black] (-0.09196,0.00000) circle (1.55pt);
+\fill[blue!60!black] (-0.48665,0.00000) circle (1.55pt);
+\fill[blue!60!black] (-0.09193,-0.70974) circle (1.55pt);
+\fill[blue!60!black] (-0.09193,0.70974) circle (1.55pt);
+\fill[blue!60!black] (0.57651,-1.68817) circle (1.55pt);
+\fill[blue!60!black] (0.57651,1.68817) circle (1.55pt);
+\fill[blue!60!black] (-0.24102,-0.78761) circle (1.55pt);
+\fill[blue!60!black] (-0.24102,0.78761) circle (1.55pt);
+
+\end{scope}
+\end{tikzpicture}
+
+\parbox{13.6cm}{\footnotesize Figure 1. Image positions for $s_0$ (dots) and lens centers (circles). The panels have widths $6.15$, $0.00364$ and $0.000870$ in lens units. Red outlines identify groups enlarged in the next panel.}
+\end{center}
+
+
+\newpage
+\section*{Certificate centers}
+Each row gives $10^{26}z_x$ and $10^{26}|z_y|$ as integers. Use both signs for a nonzero second entry. The first eight rows describe the outer images, the last six the central group. These are exact centers of enclosing squares.
+\[
+\setlength{\arraycolsep}{6pt}
+\small
+\begin{array}{rrc}
+ 10^{26}z_x&10^{26}|z_y|&\text{count}\\ \hline
+-192482291720371265038949180&177022056579227418779730559 &2\\
+-73617530473307401618056516&0 &1\\
+-266552743972865332112775703&0 &1\\
+175507152246460807146245400&192050943291245589158309261 &2\\
+73926849430495492921898671&0 &1\\
+75667624190608153541972&73772144903895297703166290 &2\\
+264703425954547522486376516&0 &1\\
+17508488287139752319640779&264908346592244221339741486 &2\\
+100000848448621034036620&0 &1\\
+-191423290559686811583243&0 &1\\
+91420702351895211214765&0 &1\\
+100001511384390262389303&15429045429362541632103 &2\\
+114532823882955465292649&36699431188073387620730 &2\\
+96760335756757654505799&17121999583546761813662 &2\\ \hline
+&&21
+\end{array}
+\]
+\noindent The data file \texttt{images.json} expands the signs and stores the same centers as fractions. Running \texttt{python3 -I check.py} requires only the standard library. The certificate is also compatible with the proposers' \href{https://github.com/DelicateNorman/four-plummer-images/blob/97d496a8311d031c8015af16e13b445cc83af145/verify.py}{square checker}. Its local derivative estimates give a maximum score below $0.024$.
+
+\begin{thebibliography}{2}\raggedright
+\bibitem{PC} X. Zhang and Z. Cui, \emph{Can four Plummer spheres in one gravitational lens plane produce 21 images?} \href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-91287}{Physics Commons PC-91287}, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/11499}{original proposal 11499}.
+\bibitem{ZC} X. Zhang and Z. Cui, \emph{Four smooth gravitational lenses: nineteen images or twenty-one?} \href{https://github.com/DelicateNorman/four-plummer-images/blob/97d496a8311d031c8015af16e13b445cc83af145/proof.md}{Research note}, 28 December 2026.
+\end{thebibliography}
+\end{document}
+
